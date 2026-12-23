@@ -1285,7 +1285,7 @@ for (const [verb, expectedAction] of [
   });
 }
 
-test('free-busy POSTs the right schedule shape to /getSchedule', async () => {
+test('free-busy POSTs the right schedule shape to /calendar/getSchedule', async () => {
   const captured = { method: null, url: null, body: null };
   const mock = await startMockServer((req, res) => {
     let body = '';
@@ -1310,7 +1310,7 @@ test('free-busy POSTs the right schedule shape to /getSchedule', async () => {
     );
     assert.equal(code, 0);
     assert.equal(captured.method, 'POST');
-    assert.equal(captured.url, '/api/v2.0/me/getSchedule');
+    assert.equal(captured.url, '/api/v2.0/me/calendar/getSchedule');
     const body = JSON.parse(captured.body);
     assert.deepEqual(body.Schedules, ['a@b.com', 'c@d.com']);
     assert.equal(body.AvailabilityViewInterval, 60);

@@ -202,7 +202,7 @@ endpoints depending on the use case:
 | `PATCH /me/events/{id}` | `outlook event-update` | Modify event. Attendees → update notification sent. |
 | `DELETE /me/events/{id}` | `outlook event-cancel` | Cancel event. Attendees → cancellation notice sent. |
 | `POST /me/events/{id}/{accept,decline,tentativelyAccept}` | `outlook accept` / `decline` / `tentative` | RSVP with optional comment. |
-| `POST /me/getSchedule` | `outlook free-busy` | Free/busy lookup across multiple mailboxes; returns an `AvailabilityView` per person. |
+| `POST /me/calendar/getSchedule` | `outlook free-busy` | Free/busy lookup across multiple mailboxes; returns an `AvailabilityView` per person. |
 | `GET /me/calendars` | `outlook calendars` | List user's calendars (primary + shared + holiday subs). |
 
 `src/calendar.mjs` owns time-window parsing (`today`/`tomorrow`/`+7d`/
