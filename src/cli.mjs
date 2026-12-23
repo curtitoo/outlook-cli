@@ -1104,7 +1104,7 @@ program
       to: opts.to,
       days: opts.to ? null : 1, // default window is 24h not 7d
     });
-    const body = await runApi('/getSchedule', {
+    const body = await runApi('/calendar/getSchedule', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
